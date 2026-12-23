@@ -4,7 +4,7 @@ html
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FATVN.NET - Hệ thống Tài liệu & Sơ đồ Machine Vision</title>
+    <title>FATVN.NET - Kho Tài Liệu & Sơ Đồ Machine Vision</title>
     <link href="https://jsdelivr.net" rel="stylesheet">
     <style>
         body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -13,7 +13,7 @@ html
         .code-box {
             background-color: #1e293b; color: #e2e8f0; padding: 14px; border-radius: 6px;
             font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88rem;
-            white-space: pre-wrap; position: relative;
+            white-space: pre-wrap; position: relative; margin-top: 10px;
         }
         .summary-text { white-space: pre-line; line-height: 1.6; }
         .copy-btn { position: absolute; top: 8px; right: 8px; }
@@ -36,14 +36,14 @@ html
 <div class="container-fluid px-4">
     <div class="row">
         <div class="col-md-3 mb-4">
-            <div class="card shadow-sm sidebar-card">
+            <div class="card shadow-sm sidebar-card border-0">
                 <div class="card-header bg-dark text-white fw-bold">Danh mục Tài liệu</div>
                 <div class="list-group list-group-flush" id="categoryList"></div>
             </div>
         </div>
 
         <div class="col-md-9">
-            <div class="card card-body shadow-sm mb-4">
+            <div class="card card-body shadow-sm mb-4 border-0">
                 <div class="input-group">
                     <input type="text" id="searchInput" class="form-control form-control-lg"
                            placeholder="Tra cứu nhanh: ZR3000, IP Camera, CogPMAlign, Verify Mode, RadToDeg..." onkeyup="renderDocs()">
@@ -138,6 +138,7 @@ html
             chapter: "3. Bảng tín hiệu I/O tiêu chuẩn",
             title: "Danh sách Bit/Word điều khiển giữa PLC (Input) và Vision (Output)",
             summary: "Bảng ánh xạ địa chỉ cơ bản trong Sequence List (CG_1):",
+
 code: "[INPUT: PLC -> Vision (Sequence 1)]\n- 0:0 : PLC Ready (BIT)\n- 0:1 : PLC Link (BIT)\n- 0:2 : Start Align (BIT)\n- 0:3 : AutoMode (BIT)\n- 0:4 : StartCalibration (BIT)\n- 0:5 / 0:6 : Position 1 Grab / Position 2 Grab (BIT)\n- 0:7 / 0:8 : Cal Move Done / Cal Camera Move Done (BIT)\n- 0:9 : Reset (BIT) | 0:12 : Product_Change (BIT)\n- Addr 4: Position Number (WORD) | Addr 6: Stage Number (WORD) | Addr 7: Screen Capture (DWORD) | Addr 16: MODEL NUMBER (WORD)\n\n[OUTPUT: Vision -> PLC (Sequence 2)]\n- 0:0 : Align Ready (BIT) | 0:1 : Align Link (BIT)\n- 0:2 : Align OK (BIT) | 0:3 : Align NG (BIT) | 0:4 : Align Wrong (BIT) | 0:5 : Align Tol Over (BIT)\n- 0:7 / 0:8 : Position 1/2 Grab Done (BIT)\n- 0:10 : Cal OK | 0:11 : Cal Move | 0:12 : Cal NG | 0:13 : Cal Camera Move\n- Addr 4: U (WORD) | Addr 6: V (WORD) | Addr 8: W (WORD)"
 },
 {
@@ -159,30 +160,24 @@ manual: "3. Tài liệu lập trình VisionPro",
 chapter: "5 & 6. Lập trình C# Advanced Script",
 title: "Script 1: Chuyển đổi đơn vị góc từ Radians sang Độ (Degrees)",
 summary: "Tạo CogToolBlock tên 'RadiansToDegrees' -> thêm Input 'Radians' (System.Double) và Output 'Degrees' (System.Double) -> mở C# Advanced Script và chèn code vào hàm GroupRun, sau đó nhấn Build Release.",
-code: `public override bool GroupRun(ref string message, ref CogToolResultConstants result)
+code: public override bool GroupRun(ref string message, ref CogToolResultConstants result) { double rad = (double)mToolBlock.Inputs["Radians"].Value; double deg = Cognex.VisionPro.CogMisc.RadToDeg(rad); mToolBlock.Outputs["Degrees"].Value = deg; return false; }
+},
 {
-// Lấy giá trị góc Radian từ chân Input
-double rad = (double)mToolBlock.Inputs["Radians"].Value;
-// Công thức chuyển đổi từ Radian sang Độ (Degrees = Radians * 180 / PI)
-double deg = Cognex.VisionPro.CogMisc.RadToDeg(rad);
-// Gán kết quả ra chân Output
-mToolBlock.Outputs["Degrees"].Value = deg;
-return false;
-}}, { manual: "3. Tài liệu lập trình VisionPro", chapter: "5 & 6. Lập trình C# Advanced Script", title: "Script 2: Tự động lưu ảnh Log khi PMAlign báo NG", summary: "B1: Chuột phải CogPMAlignTool1 -> Add/Remove Terminals -> xuất Results và RunStatus.\nB2: Tạo CogToolBlock 'SaveNGImage' với 3 Input: Image (ICogImage), RunStatus (ICogRunStatus), FoundNum (System.Int32).\nB3: Vào Script -> Add/Remove Referenced Assemblies -> thêm 'Cognex.VisionPro.ImageFile.dll' tại C:\\Program Files\\Cognex\\VisionPro\\ReferencedAssemblies\\.", code:public override bool GroupRun(ref string message, ref CogToolResultConstants result)
+manual: "3. Tài liệu lập trình VisionPro",
+chapter: "5 & 6. Lập trình C# Advanced Script",
+title: "Script 2: Tự động lưu ảnh Log khi PMAlign báo NG",
+summary: "B1: Chuột phải CogPMAlignTool1 -> Add/Remove Terminals -> xuất Results và RunStatus.\nB2: Tạo CogToolBlock 'SaveNGImage' với 3 Input: Image (ICogImage), RunStatus (ICogRunStatus), FoundNum (System.Int32).\nB3: Vào Script -> Add/Remove Referenced Assemblies -> thêm 'Cognex.VisionPro.ImageFile.dll' tại C:\Program Files\Cognex\VisionPro\ReferencedAssemblies\.",
+code: `public override bool GroupRun(ref string message, ref CogToolResultConstants result)
 {
 ICogImage inputImg = this.Inputs["Image"].Value as ICogImage;
 ICogRunStatus pmStatus = this.Inputs["RunStatus"].Value as ICogRunStatus;
-// Điều kiện NG: Ảnh hợp lệ VÀ PMAlign không đạt trạng thái Accept
 if (inputImg != null && pmStatus != null && pmStatus.Result != CogToolResultConstants.Accept)
 {
 try
 {
 string dateFolder = DateTime.Now.ToString("yyyy-MM-dd");
 string folderPath = Path.Combine(@"D:\Log_NG_PMAlign", dateFolder);
-if (!Directory.Exists(folderPath))
-{
-Directory.CreateDirectory(folderPath);
-}
+if (!Directory.Exists(folderPath)) Directory.CreateDirectory(folderPath);
 string timeStamp = DateTime.Now.ToString("HHmmss_fff");
 string fileName = string.Format("NG_PMAlign_{0}_{1}.bmp", timeStamp, pmStatus.Result.ToString());
 string fullPath = Path.Combine(folderPath, fileName);
@@ -202,7 +197,7 @@ return false;
 }`
 }
 ];
-let docs = JSON.parse(localStorage.getItem('fatvn_docs')) || initialDocs;
+let docs = JSON.parse(localStorage.getItem('fatvn_docs_v2')) || initialDocs;
 let selectedManual = "";
 function renderCategories() {
 const manuals = [...new Set(docs.map(d => d.manual))].sort();
@@ -235,7 +230,7 @@ d.summary.toLowerCase().includes(keyword) ||
 return matchManual && matchKey;
 });
 if (filtered.length === 0) {
-container.innerHTML = <div class="alert alert-warning">Không tìm thấy nội dung phù hợp.</div>;
+container.innerHTML = <div class="alert alert-warning">Không tìm thấy nội dung phù hợp với từ khóa của bạn.</div>;
 return;
 }
 container.innerHTML = filtered.map(item => `
@@ -259,7 +254,7 @@ const summary = document.getElementById('newSummary').value.trim();
 const code = document.getElementById('newCode').value.trim();
 if (!manual || !chapter || !title || !summary) return alert("Vui lòng điền đủ thông tin bắt buộc!");
 docs.push({ manual, chapter, title, summary, code });
-localStorage.setItem('fatvn_docs', JSON.stringify(docs));
+localStorage.setItem('fatvn_docs_v2', JSON.stringify(docs));
 bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
 renderCategories();
 renderDocs();
@@ -274,3 +269,4 @@ return text.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
 }
 renderCategories();
 renderDocs();
+
